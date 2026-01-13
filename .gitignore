@@ -1,0 +1,24 @@
+# Dependencies
+node_modules/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Temp files
+*.bak
+tmpclaude-*
+nul
+
+# Playwright
+.playwright-mcp/
+screenshot.png
+
+# Claude
+.claude/

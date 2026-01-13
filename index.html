@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LifeTime — Визуализация Линии Жизни</title>
+    <meta name="description" content="Визуализируйте свою линию жизни и линии близких. Время бесценно.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body data-theme="cosmic">
+    <!-- Animated Background -->
+    <div class="bg-animation" id="bgAnimation"></div>
+
+    <!-- INTRO SCREEN -->
+    <section class="screen screen--intro active" id="introScreen">
+        <div class="intro-content">
+            <div class="intro-logo">
+                <span class="intro-logo__icon">∞</span>
+                <h1 class="intro-logo__title">LifeTime</h1>
+            </div>
+            <p class="intro-quote" id="introQuote"></p>
+            <div class="intro-loader">
+                <div class="intro-loader__bar"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- INPUT SCREEN -->
+    <section class="screen screen--input" id="inputScreen">
+        <div class="input-container">
+            <h2 class="input-title">Создайте свою линию жизни</h2>
+            <p class="input-subtitle">Добавьте себя и близких, чтобы увидеть время по-новому</p>
+
+            <!-- Person Cards -->
+            <div class="persons-list" id="personsList">
+                <!-- Cards will be added here -->
+            </div>
+
+            <button class="btn btn--add" id="addPersonBtn">
+                <span class="btn__icon">+</span>
+                Добавить человека
+            </button>
+
+            <div class="input-options">
+                <div class="option-group">
+                    <label class="option-label">Визуализация</label>
+                    <div class="toggle-group" id="vizToggle">
+                        <button class="toggle-btn active" data-viz="line">📏 Линия</button>
+                        <button class="toggle-btn" data-viz="reel">📽️ Ролик</button>
+                        <button class="toggle-btn" data-viz="spiral">🌀 Спираль</button>
+                    </div>
+                </div>
+
+                <div class="option-group">
+                    <label class="option-label">Тема</label>
+                    <div class="theme-picker" id="themePicker">
+                        <button class="theme-dot active" data-theme="cosmic" title="Космос"></button>
+                        <button class="theme-dot" data-theme="sunset" title="Закат"></button>
+                        <button class="theme-dot" data-theme="forest" title="Лес"></button>
+                        <button class="theme-dot" data-theme="ocean" title="Океан"></button>
+                        <button class="theme-dot" data-theme="minimal" title="Минимализм"></button>
+                    </div>
+                </div>
+            </div>
+
+            <button class="btn btn--primary btn--large" id="showTimelineBtn" disabled>
+                ✨ Показать линию жизни
+            </button>
+        </div>
+    </section>
+
+    <!-- VISUALIZATION SCREEN -->
+    <section class="screen screen--viz" id="vizScreen">
+        <!-- Top Bar -->
+        <header class="viz-header">
+            <button class="icon-btn" id="backBtn" title="Назад">
+                ←
+            </button>
+            <div class="viz-header__year" id="currentYearDisplay">2026</div>
+            <button class="icon-btn icon-btn--share" id="shareBtn" title="Поделиться">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                    stroke-linejoin="round">
+                    <circle cx="18" cy="5" r="3" />
+                    <circle cx="6" cy="12" r="3" />
+                    <circle cx="18" cy="19" r="3" />
+                    <line x1="8.59" y1="13.51" x2="15.42" y2="17.49" />
+                    <line x1="15.41" y1="6.51" x2="8.59" y2="10.49" />
+                </svg>
+            </button>
+        </header>
+
+        <!-- Visualization Container -->
+        <div class="viz-container" id="vizContainer">
+            <!-- Line/Reel/Spiral will render here -->
+        </div>
+
+        <!-- Unified Settings Panel -->
+        <aside class="settings-panel" id="settingsPanel">
+            <button class="settings-panel__toggle" id="settingsPanelToggle">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="3" />
+                    <path
+                        d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z" />
+                </svg>
+            </button>
+            <div class="settings-panel__content">
+                <div class="settings-panel__header">
+                    <h3 class="settings-panel__title">Настройки</h3>
+                    <button class="settings-panel__close" id="settingsPanelClose">✕</button>
+                </div>
+
+                <!-- Theme Section -->
+                <div class="settings-section">
+                    <h4 class="settings-section__title">🎨 Тема</h4>
+                    <div class="theme-picker theme-picker--grid" id="themePickerViz">
+                        <button class="theme-dot active" data-theme="cosmic" title="Космос"></button>
+                        <button class="theme-dot" data-theme="sunset" title="Закат"></button>
+                        <button class="theme-dot" data-theme="forest" title="Лес"></button>
+                        <button class="theme-dot" data-theme="ocean" title="Океан"></button>
+                        <button class="theme-dot" data-theme="minimal" title="Минимализм"></button>
+                    </div>
+                </div>
+
+                <!-- People Section -->
+                <div class="settings-section">
+                    <h4 class="settings-section__title">👥 Люди</h4>
+                    <div class="people-list" id="peopleListViz"></div>
+                    <button class="btn btn--add btn--small" id="addPersonVizBtn">+ Добавить</button>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Share Menu -->
+        <div class="share-menu" id="shareMenu">
+            <div class="share-menu__backdrop"></div>
+            <div class="share-menu__content">
+                <h3 class="share-menu__title">Поделиться</h3>
+                <div class="share-menu__buttons">
+                    <button class="share-btn" data-share="copy">📋 Копировать ссылку</button>
+                    <button class="share-btn" data-share="whatsapp">💬 WhatsApp</button>
+                    <button class="share-btn" data-share="facebook">📘 Facebook</button>
+                    <button class="share-btn" data-share="telegram">✈️ Telegram</button>
+                </div>
+                <button class="btn btn--secondary" id="closeShareBtn">Закрыть</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ADD PERSON MODAL -->
+    <div class="modal" id="personModal">
+        <div class="modal__backdrop"></div>
+        <div class="modal__content">
+            <h3 class="modal__title" id="modalTitle">Добавить человека</h3>
+            <form class="person-form" id="personForm">
+                <input type="hidden" id="personId">
+
+                <div class="form-group">
+                    <label class="form-label" for="personName">Имя</label>
+                    <input type="text" class="form-input" id="personName" placeholder="Введите имя" required>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="personBirthdate">Дата рождения</label>
+                    <input type="date" class="form-input" id="personBirthdate" required>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Кто это?</label>
+                    <div class="type-picker" id="typePicker">
+                        <button type="button" class="type-btn active" data-type="me">👤 Я</button>
+                        <button type="button" class="type-btn" data-type="spouse">💑 Супруг(а)</button>
+                        <button type="button" class="type-btn" data-type="child">👶 Ребёнок</button>
+                        <button type="button" class="type-btn" data-type="parent">👨‍👩‍👦 Родитель</button>
+                    </div>
+                </div>
+
+                <div class="form-actions">
+                    <button type="button" class="btn btn--secondary" id="cancelPersonBtn">Отмена</button>
+                    <button type="submit" class="btn btn--primary">Сохранить</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="app.js"></script>
+</body>
+
+</html>
